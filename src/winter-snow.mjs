@@ -1,3 +1,4 @@
+// @ts-self-types="../index.d.ts"
 /**
  * Attach a Retina Canvas physics snowfall sky above any `.winter-card` element.
  * Flakes fall with per-flake depth, dual-harmonic irregular sway, shifting wind gusts,
