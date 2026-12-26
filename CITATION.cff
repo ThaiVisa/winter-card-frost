@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Winter Card Frost — Zero-Dependency Retina Canvas Snowfall & Frost Card UI"
+message: "If you use this component or procedural frost generator, please cite it as below."
+type: software
+authors:
+  - name: "ThaiVisa.net"
+    website: "https://thaivisa.net/"
+repository-code: "https://github.com/ThaiVisa/winter-card-frost"
+url: "https://thaivisa.net/"
+license: MIT
+version: "1.0.1"
+date-released: "2026-12-26"
+keywords:
+  - css
+  - canvas
+  - snowfall
+  - glassmorphism
+  - ui-component
