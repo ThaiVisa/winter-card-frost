@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>winter-card-frost · Live Demo</title>
+  <link rel="stylesheet" href="../src/winter-card.css" />
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: 112px 16px 48px;
+      background: radial-gradient(ellipse 76% 40% at 50% 0%, #141b2d 0%, #090b10 70%);
+      color: #eef2f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .toolbar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #121620;
+      border: 1px solid #ffffff18;
+    }
+    .toolbar button {
+      border: 0;
+      background: transparent;
+      color: #9ba8bd;
+      font: 600 .88rem/1 inherit;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .toolbar button[aria-pressed="true"] {
+      background: #ffffff1a;
+      color: #fff;
+    }
+    .stage { width: min(740px, 100%); margin-top: 36px; }
+    .winter-card { padding: 18px 20px; }
+    .demo-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; }
+    .demo-input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #eef2f9;
+      font: 400 1.05rem/1.5 inherit;
+      resize: none;
+    }
+    .demo-input::placeholder { color: #7e8ca2; }
+    .demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .demo-badge { font-size: .85rem; color: #95a4ba; }
+    .demo-send {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font: 600 .88rem/1 inherit;
+      color: #fff;
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      cursor: pointer;
+    }
+    .winter-card--crimson .demo-send {
+      background: linear-gradient(180deg, #f01823, #c90711);
+    }
+    footer { font-size: .85rem; color: #7e8ca2; text-align: center; }
+    footer a { color: #8ec2ff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="group" aria-label="Theme">
+    <button type="button" data-theme="ice" aria-pressed="true">Icy Blue</button>
+    <button type="button" data-theme="crimson" aria-pressed="false">Crimson Obsidian</button>
+  </div>
+
+  <div class="stage">
+    <div class="winter-card" id="demo-card">
+      <div class="demo-inner">
+        <textarea class="demo-input" rows="2" placeholder="Ask anything, type @ to mention, or / for commands..."></textarea>
+        <div class="demo-foot">
+          <span class="demo-badge">Zero-dependency snowbank · Retina Canvas snowfall · 2x procedural frost</span>
+          <button type="button" class="demo-send">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Live in production on <a href="https://thaivisa.net/" target="_blank" rel="noopener">ThaiVisa.net</a>
+    and <a href="https://nitero.com/" target="_blank" rel="noopener">Nitero.com</a> · MIT License
+  </footer>
+
+  <script type="module">
+    import { attachWinterSnow } from '../src/winter-snow.mjs';
+
+    const card = document.getElementById('demo-card');
+    let handle = attachWinterSnow(card);
+
+    for (const btn of document.querySelectorAll('[data-theme]')) {
+      btn.addEventListener('click', () => {
+        const crimson = btn.dataset.theme === 'crimson';
+        card.classList.toggle('winter-card--crimson', crimson);
+        for (const b of document.querySelectorAll('[data-theme]')) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        }
+        handle.destroy();
+        handle = attachWinterSnow(card, {
+          farColor: crimson ? '242,244,250' : '226,238,255',
+        });
+      });
+    }
+  </script>
+</body>
+</html>

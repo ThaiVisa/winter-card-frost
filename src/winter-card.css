@@ -1,0 +1,88 @@
+/* winter-card-frost — zero-dependency winter card shell
+ * Double-bezel dark glass, 110-node irregular multi-octave snowbank,
+ * Retina Canvas snowfall clipped strictly above snowbank, and 2x procedural frost.
+ * MIT License — https://thaivisa.net/
+ */
+.winter-card {
+  --wc-radius: 20px;
+  --wc-frost-right: url("../assets/frost-right.png");
+  --wc-frost-left: url("../assets/frost-left.png");
+  --wc-snow-height: 86px;
+  --wc-glow-right: rgb(206 228 255 / .14);
+  --wc-glow-left: rgb(200 222 252 / .10);
+  --wc-border: rgb(224 238 255 / .16);
+
+  position: relative;
+  overflow: visible;
+  border-radius: var(--wc-radius);
+  border: 1px solid var(--wc-border);
+  background-color: #101217;
+  box-shadow:
+    inset 0 1px 0 rgb(235 245 255 / .22),
+    inset 0 12px 24px -14px rgb(196 222 255 / .18),
+    inset -24px 0 36px -22px rgb(206 228 255 / .22),
+    inset 16px -10px 26px -18px rgb(196 220 255 / .14),
+    0 0 0 3px #0a0c10,
+    0 0 0 4px rgb(255 255 255 / .10);
+  background-image:
+    var(--wc-frost-right),
+    var(--wc-frost-left),
+    radial-gradient(220px 150px at 100% 24%, var(--wc-glow-right), transparent 74%),
+    radial-gradient(140px 95px at 0% 88%, var(--wc-glow-left), transparent 72%),
+    linear-gradient(180deg, #14171e 0%, #0e1015 100%);
+  background-repeat: no-repeat;
+  background-position: 100% 0, 0 100%, 100% 0, 0 100%, 0 0;
+  background-size: 320px 180px, 160px 130px, auto, auto, auto;
+}
+
+/* Canvas snowfall sky: exact card width, strictly behind snowbank (z-index 2 < 3) */
+.winter-snow-sky {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  width: 100%;
+  height: var(--wc-snow-height);
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 100%);
+}
+
+/* 110-node irregular multi-octave snowbank hugging the outer rounded bezel */
+.winter-card::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: calc(100% - 1px);
+  height: 22px;
+  z-index: 3;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 36' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sb' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f5f9ff'/%3E%3Cstop offset='62%25' stop-color='%23dce8fc'/%3E%3Cstop offset='100%25' stop-color='%23c6d8f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,36 L9.1,26.6 Q9.1,26.6 13.6,22.6 Q18.2,18.6 22.8,17.0 Q27.3,15.3 31.9,12.9 Q36.4,10.6 41.0,9.7 Q45.5,8.8 50.0,9.0 Q54.5,9.2 59.0,8.4 Q63.6,7.7 68.2,8.4 Q72.7,9.2 77.2,11.3 Q81.8,13.4 86.3,13.4 Q90.9,13.3 95.5,12.1 Q100.0,10.8 104.5,9.4 Q109.1,8.0 113.7,8.6 Q118.2,9.2 122.8,10.3 Q127.3,11.5 131.8,8.9 Q136.4,6.4 140.9,8.4 Q145.5,10.5 150.0,10.2 Q154.5,9.9 159.1,9.2 Q163.6,8.6 168.1,9.1 Q172.7,9.7 177.2,10.0 Q181.8,10.3 186.4,10.1 Q190.9,9.9 195.4,9.2 Q200.0,8.5 204.6,10.2 Q209.1,12.0 213.6,12.9 Q218.2,13.9 222.8,11.8 Q227.3,9.7 231.9,9.6 Q236.4,9.4 240.9,11.7 Q245.5,13.9 250.0,14.1 Q254.5,14.2 259.1,16.5 Q263.6,18.8 268.1,18.9 Q272.7,19.0 277.2,20.2 Q281.8,21.5 286.4,19.6 Q290.9,17.6 295.4,16.9 Q300.0,16.2 304.6,16.4 Q309.1,16.7 313.6,15.3 Q318.2,14.0 322.8,12.8 Q327.3,11.7 331.9,12.5 Q336.4,13.3 340.9,13.6 Q345.5,13.9 350.0,12.7 Q354.5,11.5 359.1,10.2 Q363.6,9.0 368.1,9.7 Q372.7,10.3 377.2,12.1 Q381.8,13.9 386.4,12.7 Q390.9,11.5 395.4,13.6 Q400.0,15.6 404.6,14.4 Q409.1,13.3 413.6,12.4 Q418.2,11.6 422.8,11.0 Q427.3,10.4 431.9,11.4 Q436.4,12.5 440.9,12.5 Q445.5,12.5 450.0,11.8 Q454.5,11.2 459.1,12.8 Q463.6,14.4 468.1,16.1 Q472.7,17.8 477.2,15.5 Q481.8,13.2 486.4,11.9 Q490.9,10.7 495.4,10.4 Q500.0,10.1 504.6,9.8 Q509.1,9.6 513.7,10.2 Q518.2,10.8 522.8,10.8 Q527.3,10.8 531.8,11.4 Q536.4,11.9 541.0,10.9 Q545.5,9.8 550.0,9.5 Q554.5,9.2 559.0,11.6 Q563.6,13.9 568.2,14.2 Q572.7,14.6 577.2,13.3 Q581.8,12.1 586.3,12.1 Q590.9,12.0 595.5,12.2 Q600.0,12.3 604.5,11.4 Q609.1,10.6 613.7,8.4 Q618.2,6.3 622.8,5.4 Q627.3,4.6 631.8,6.6 Q636.4,8.6 641.0,7.8 Q645.5,7.0 650.0,9.6 Q654.5,12.2 659.0,12.1 Q663.6,11.9 668.2,11.4 Q672.7,10.8 677.2,10.8 Q681.8,10.7 686.3,11.7 Q690.9,12.7 695.5,13.9 Q700.0,15.1 704.5,14.8 Q709.1,14.6 713.7,14.7 Q718.2,14.8 722.8,16.8 Q727.3,18.8 731.8,18.1 Q736.4,17.3 741.0,16.6 Q745.5,16.0 750.0,17.1 Q754.5,18.3 759.0,17.4 Q763.6,16.4 768.2,17.3 Q772.7,18.2 777.2,17.9 Q781.8,17.6 786.3,18.0 Q790.9,18.3 795.5,15.6 Q800.0,12.9 804.5,10.2 Q809.1,7.5 813.7,9.3 Q818.2,11.2 822.8,11.9 Q827.3,12.7 831.8,11.8 Q836.4,10.8 841.0,11.6 Q845.5,12.4 850.0,13.6 Q854.5,14.8 859.0,14.9 Q863.6,15.1 868.2,14.2 Q872.7,13.3 877.2,12.2 Q881.8,11.1 886.3,12.2 Q890.9,13.4 895.5,10.8 Q900.0,8.2 904.5,9.6 Q909.1,10.9 913.7,11.3 Q918.2,11.7 922.8,9.9 Q927.3,8.2 931.8,7.3 Q936.4,6.4 941.0,7.4 Q945.5,8.3 950.0,10.3 Q954.5,12.3 959.0,12.6 Q963.6,12.8 968.2,12.6 Q972.7,12.4 977.2,15.3 Q981.8,18.2 986.3,21.4 L1000,36 C990,30 978,28 962,28 L38,28 C22,28 10,30 0,36 Z' fill='url(%23sb)'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+}
+
+/* Optional Obsidian Crimson theme variant (used on Nitero.com) */
+.winter-card--crimson {
+  --wc-border: rgb(255 255 255 / .13);
+  --wc-glow-right: rgb(255 128 136 / .10);
+  --wc-glow-left: rgb(230 236 248 / .09);
+  background-color: #0f1116;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .18),
+    inset 0 12px 24px -14px rgb(255 112 121 / .12),
+    inset -24px 0 36px -22px rgb(235 240 250 / .18),
+    inset 16px -10px 26px -18px rgb(255 112 121 / .10),
+    0 0 0 3px #090b0f,
+    0 0 0 4px rgb(255 255 255 / .09);
+  background-image:
+    var(--wc-frost-right),
+    var(--wc-frost-left),
+    radial-gradient(220px 150px at 100% 24%, var(--wc-glow-right), transparent 74%),
+    radial-gradient(140px 95px at 0% 88%, var(--wc-glow-left), transparent 72%),
+    linear-gradient(180deg, #14161d 0%, #0d0f14 100%);
+}
+
+.winter-card--crimson::after {
+  filter: saturate(.22) brightness(1.03);
+}

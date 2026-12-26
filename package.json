@@ -1,0 +1,51 @@
+{
+  "name": "winter-card-frost",
+  "version": "1.0.0",
+  "description": "Zero-dependency winter card shell: irregular multi-octave snowbank, Retina Canvas physics snowfall, and procedural 2x frost-fern textures.",
+  "type": "module",
+  "main": "./src/winter-snow.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/winter-snow.mjs"
+    },
+    "./css": "./src/winter-card.css"
+  },
+  "files": [
+    "src/",
+    "assets/",
+    "scripts/",
+    "demo/",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "winter",
+    "snow",
+    "snowfall",
+    "frost",
+    "canvas",
+    "css",
+    "ui",
+    "animation",
+    "zero-dependencies"
+  ],
+  "homepage": "https://thaivisa.net/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThaiVisa/winter-card-frost.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ThaiVisa/winter-card-frost/issues"
+  },
+  "author": "ThaiVisa.net (https://thaivisa.net/)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
