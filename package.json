@@ -44,7 +44,7 @@
   "homepage": "https://thaivisa.net/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ThaiVisa/winter-card-frost.git"
+    "url": "git+https://github.com/ThaiVisa/winter-card-frost.git"
   },
   "bugs": {
     "url": "https://github.com/ThaiVisa/winter-card-frost/issues"
