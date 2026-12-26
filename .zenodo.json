@@ -1,0 +1,33 @@
+{
+  "title": "Winter Card Frost: Zero-Dependency Retina Canvas Snowfall and 2x Procedural Frost Card UI",
+  "upload_type": "software",
+  "description": "<p>Zero-dependency dark-glass winter card UI component featuring a 110-node irregular SVG snowbank, Retina HTML5 Canvas snowfall physics clipped behind the ridge, and pure-Python 2x procedural dendritic frost-fern textures.</p><p>Maintained by <a href=\"https://thaivisa.net/\">ThaiVisa.net</a>.</p>",
+  "creators": [
+    {
+      "name": "ThaiVisa.net",
+      "affiliation": "ThaiVisa.net"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "CSS",
+    "HTML5 Canvas",
+    "snowfall",
+    "winter UI",
+    "glassmorphism",
+    "procedural textures",
+    "open source"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://thaivisa.net/",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://jsr.io/@thaivisa/winter-card-frost",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
