@@ -1,0 +1,20 @@
+{
+  "name": "@thaivisa/winter-card-frost",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/winter-snow.mjs"
+  },
+  "publish": {
+    "include": [
+      "LICENSE",
+      "README.md",
+      "index.d.ts",
+      "jsr.json",
+      "src/winter-snow.mjs",
+      "src/winter-card.css",
+      "assets/frost-left.png",
+      "assets/frost-right.png"
+    ]
+  }
+}
